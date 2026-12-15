@@ -77,7 +77,7 @@ npm run dev      # http://localhost:5173，/api 已代理到 8080
 - 前端：`/var/www/ortho`，nginx 托管；gzip_static 命中预压缩 .gz，`/assets/` 缓存 30 天 immutable，首屏 gzip 约 68 KB
 - nginx：`/etc/nginx/conf.d/ortho.conf`（IP 直连版）；nginx 日志由 `/etc/logrotate.d/nginx-ortho` 按天轮转保留 30 天
 - 应用日志：logback 按天滚动，保留 30 天（`/opt/ortho/logs`）
-- 备份：服务器 crontab 每日 2:00 mysqldump（本地保留 7 天）；本机计划任务 OrthoRehabBackup 每日 9:00 拉取到 `D:\ortho-backup`（异地存放，保留 30 天，脚本 `deploy/pull-backup.py`）；2026-12-15 已完成一次恢复演练（临时库导入 7 表 4 用户成功）
+- 备份：服务器 crontab 每日 2:00 备份（mysqldump 数据库包 + 整机配置包 tar.gz，本地保留 7 天）；本机计划任务 OrthoRehabBackup 每日 9:00 拉取两类备份到 `D:\ortho-backup`（异地存放，保留 30 天，脚本 `deploy/pull-backup.py`）；2026-12-15 已完成一次恢复演练（临时库导入 7 表 4 用户成功）
 - SSH：仅密钥登录（本机 `id_ed25519.pub` 已授权，密码登录已禁用）
 
 ### 发版流程（更新代码后）
