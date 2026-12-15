@@ -95,7 +95,8 @@ ssh root@47.114.53.112 "tar -xzf /opt/dist.tar.gz -C /var/www/ortho && rm /opt/d
 
 ## Git 约定（任务书要求）
 
-- 分支：master（稳定，仅接受 dev 合并）+ dev（日常开发），复杂功能开 feature/xxx
+- 远程仓库：https://github.com/misty-valley/ortho-rehab
+- 分支：master（稳定，默认分支，仅接受 dev 合并）+ dev（日常开发），复杂功能开 feature/xxx
 - 提交信息格式：`类型(模块): 具体改动`，禁止 "update"/"fix" 空泛信息
 - .gitignore 排除 node_modules、target、dist、.env、日志、密钥
 - 全组合计不少于 20 次有效提交
