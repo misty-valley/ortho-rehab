@@ -1,0 +1,18 @@
+# systemd 单元：/etc/systemd/system/ortho.service
+# 敏感配置放 /opt/ortho/app.env（chmod 600，不纳入 Git）
+
+[Unit]
+Description=Ortho Rehab Backend
+After=network.target mysql.service
+
+[Service]
+User=root
+WorkingDirectory=/opt/ortho
+EnvironmentFile=/opt/ortho/app.env
+# 2G 内存实例：限制 JVM 堆，避免与 MySQL 争抢内存
+ExecStart=/usr/bin/java -Xms256m -Xmx512m -jar /opt/ortho/app.jar
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,14 @@
+# nginx 日志轮转：/etc/logrotate.d/nginx-ortho
+# 按天轮转，保留 30 天，压缩
+
+/var/log/nginx/ortho_*.log {
+    daily
+    rotate 30
+    compress
+    missingok
+    notifempty
+    sharedscripts
+    postrotate
+        systemctl reload nginx
+    endscript
+}
